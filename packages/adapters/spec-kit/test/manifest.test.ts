@@ -83,15 +83,11 @@ describe('extension manifest', () => {
   });
 
   test('speckit_version is a bounded specifier, not a bare version', () => {
-    // Bounded on both ends on purpose, and the upper bound is a verification
-    // boundary rather than a guess: installed and rendered against 0.13.0
-    // (spike 008), 0.14.4, 0.15.1, 0.16.5, 1.0.0, 1.0.4–1.0.6, 1.0.13, and
-    // 1.1.0–1.1.3. The upstream API
-    // reference changed only additively across that span and the loader never
-    // removed behavior this extension uses. Raising it means re-verifying
-    // against the new minor first — breaking loudly on an unverified one is
-    // ADR-0007's intended adapter behavior.
-    expect(manifest.requires.speckit_version).toBe('>=0.13.0,<1.2.0');
+    // Keep the previously verified range and exclude unverified releases
+    // between it and the maintained fork's 1.4.8 target.
+    expect(manifest.requires.speckit_version).toBe(
+      '>=0.13.0,<1.4.9,!=1.2.*,!=1.3.*,!=1.4.0.*,!=1.4.1.*,!=1.4.2.*,!=1.4.3.*,!=1.4.4.*,!=1.4.5.*,!=1.4.6.*,!=1.4.7.*',
+    );
   });
 
   test('declares the adr CLI as a required tool', () => {

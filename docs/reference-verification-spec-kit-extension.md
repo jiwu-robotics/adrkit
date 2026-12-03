@@ -1,5 +1,25 @@
 # Spec Kit extension — rung-2 reference-verification evidence index
 
+## Maintained fork: Spec Kit 1.4.8.dev0 local verification
+
+The maintained fork adds a narrowly scoped compatibility allowance for the
+Spec Kit 1.4.8 line, retaining the previously verified `>=0.13.0,<1.2.0`
+range. Intervening releases remain excluded.
+
+On Linux, the Spec Kit parent commit `451edb8cbf4cb12cb2971b4de9a0c316ff1d22c9`
+was installed in an isolated Python 3.11.16 environment. A fresh project was
+initialized with the Copilot integration, and `specify extension add --dev`
+installed this adapter. The three agent skills and enabled, optional
+`after_plan` hook were present; development-only files were absent from the
+installed extension. Before changing the compatibility requirement, the same
+install failed with a compatibility error for `1.4.8.dev0`.
+
+The adapter's Bun test suite passed 50 tests. PEP 440 boundary checks accepted
+`0.13.0`, `1.1.3`, `1.4.8.dev0`, and `1.4.8`, and rejected `1.2.0`, `1.3.2`,
+`1.4.7`, and `1.4.9`. This is a local compatibility check, not a new rung-2
+reference-repository run, and it does not validate an interactive agent session
+or every build in the admitted ranges.
+
 **Purpose**: The tracked, sanitized evidence index that satisfies the ADR-0014
 **rung-2** gate for `@adrkit/spec-kit` — maintainer-owned isolated
 reference-repository validation. It mirrors the discipline

@@ -7,7 +7,7 @@
 import { describe, expect, test } from 'bun:test';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { COMMAND_ORDER } from '../src/command-registry.ts';
 import { CLI_VERSION } from '../src/index.ts';
 
@@ -120,7 +120,9 @@ describe('adr help (#42)', () => {
       expect(dashDash.exitCode).toBe(0);
       expect(dashDash.stderr).toBe('');
       expect(dashDash.stdout).not.toContain('Usage: adr new');
-      expect(dashDash.stdout).toContain(dir);
+      const createdPath = resolve(process.cwd(), dashDash.stdout.trim());
+      expect(dirname(createdPath)).toBe(dir);
+      expect(await readFile(createdPath, 'utf8')).toContain('--help');
 
       expect(dash.exitCode).toBe(2);
       expect(dash.stdout).toBe('');

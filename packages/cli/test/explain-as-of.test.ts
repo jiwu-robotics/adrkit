@@ -328,7 +328,7 @@ describe('adr explain --as-of <ref>', () => {
     expect(payload.asOf.requested).toBe('HEAD');
     expect(payload.asOf.date).toBe('2026-02-10');
     expect(payload.asOf.commit).toBe(head);
-    expect(payload.asOf.committedAt).toBe('2026-02-10T09:00:00Z');
+    expect(new Date(payload.asOf.committedAt).toISOString()).toBe('2026-02-10T09:00:00.000Z');
     expect(payload.asOf.governing.map((d: { recordId: string }) => d.recordId)).toEqual(['0007']);
   });
 

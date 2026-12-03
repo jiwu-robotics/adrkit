@@ -23,8 +23,9 @@ Plus one hook: `after_plan` offers to run `/speckit.adrkit.check`. It is
 
 ## Requirements
 
-- Spec Kit `>=0.13.0,<1.2.0`. Compatibility is tested against 0.13.0, 0.14.4,
-  0.15.1, 0.16.5, 1.0.0, 1.0.4–1.0.6, 1.0.13, and 1.1.0–1.1.3.
+- Spec Kit `>=0.13.0,<1.2.0` or the `1.4.8` line. The maintained fork has
+  additionally tested the 1.4.8.dev0 development build; the intervening releases
+  remain outside its compatibility range.
 - The `adr` CLI (`npm install -g @adrkit/cli`), a project-local installation,
   or `ADRKIT_CLI` pointing at its entry point.
 - An ADR corpus. Defaults to `docs/adr`.
@@ -125,8 +126,8 @@ network — a missing CLI is reported, never fetched.
 
 ## Compatibility and support
 
-The extension is tested against Spec Kit 0.13.0, 0.14.4, 0.15.1, 0.16.5, 1.0.0,
-1.0.4–1.0.6, 1.0.13, and 1.1.0–1.1.3. Report
+The maintained fork targets Spec Kit 1.4.8.dev0. Earlier upstream verification
+covered 0.13.0 through 1.1.3 as detailed in the verification record. Report
 compatibility issues in the
 [adrkit issue tracker](https://github.com/mbeacom/adrkit/issues). Maintainers can
 find the detailed verification record in
